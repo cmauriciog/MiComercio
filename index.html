@@ -19,6 +19,7 @@ html{
 	scroll-behavior:smooth;
 }
 body{
+	font-family:Arial, sans-serif;
 	background:
 	linear-gradient(
 		180deg,
@@ -56,12 +57,19 @@ nav ul{
 }
 nav a{
 	text-decoration:none;
-	color:#333;
+	color:black;
 	font-weight:500;
 	transition:.3s;
 }
 nav a:hover{
 	color:#0077b6;
+}
+/* Modo oscuro */
+.oscuro nav ul li a{
+    color:white;
+}
+.oscuro nav ul li a:hover{
+    color:blue;
 }
 .hero{
 	height:100vh;
@@ -82,7 +90,7 @@ nav a:hover{
 	padding:20px;
 }
 .hero h1{
-	font-family:"Cormorant Garamond";
+	font-family:"Arial";
 	font-size:5rem;
 	color:white;
 	animation:subir 1.5s;
@@ -125,7 +133,7 @@ section{
 .titulo{
 	text-align:center;
 	font-size:3rem;
-	font-family:"Cormorant Garamond";
+	font-family:"Arial";
 	margin-bottom:50px;
 	color:#0077b6;
 }
@@ -167,18 +175,6 @@ footer{
 	to{
 		opacity:1;
 		transform:translateY(0);
-	}
-}
-/*======================*/
-@media(max-width:768px){
-	.hero h1{
-		font-size:3rem;
-	}
-	nav{
-		padding:15px;
-	}
-	nav ul{
-		display:none;
 	}
 }
 /*=========================*/
@@ -323,7 +319,7 @@ footer{
 .promo h2{
 	font-size:3rem;
 	margin-bottom:20px;
-	font-family:"Cormorant Garamond";
+	font-family:"Arial";
 }
 .galeria{
 	display:grid;
@@ -532,10 +528,11 @@ body.oscuro footer{
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    object-fit: cover;
+	object-fit:contain;
     border: 3px solid #90e0ef;
     box-shadow: 0 4px 10px rgba(0,0,0,.25);
-    transition: transform .3s ease, box-shadow .3s ease;
+    transition:	transform .3s ease, box-shadow .3s ease;
+	background:#7db6e8;
 }
 .logo:hover img{
     transform: scale(1.6);
@@ -596,10 +593,94 @@ body.oscuro footer{
 	box-shadow:0 10px 25px rgba(0,119,182,.35);
 }
 h1,h2,h3{
-	font-family:'Cormorant Garamond',serif;
+	font-family:Arial, sans-serif;
 	letter-spacing:.5px;
 }
+/*======================*/
+@media(max-width:768px){
+	.hero h1{
+		font-size:3rem;
+	}
+	nav{
+		padding:15px;
+	}
+	nav ul{
+		display:none;
+	}
+    #modoOscuro{
+        left:15px;
+        bottom:90px;
+        width:50px;
+        height:50px;
+        font-size:18px;
+    }
+    #subir{
+        right:15px;
+        bottom:90px;
+    }
+    .logo{
+        position:relative;
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+    .logo img{
+        width:45px;
+        height:45px;
+		object-fit:contain;
+    }
+    .logo span{
+        font-size:14px;
+    }
+    .productos{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+    .producto img{
+        height:140px;
+    }
+    .producto h3{
+        padding:8px;
+        font-size:14px;
+    }
+    .producto p{
+        padding:0 8px;
+        font-size:12px;
+    }
+    .acciones{
+        flex-direction:column;
+        padding:8px;
+        gap:6px;
+    }
+    .acciones button{
+        padding:8px;
+        font-size:12px;
+    }
+	#carrito{
+        width:calc(100% - 50px);
+        right:-100%;
+        padding:20px;
+    }
+    #carrito.abierto{
+        right:0;
+    }
+    #botonCarrito{
+        right:15px;
+        bottom:15px;
+        width:55px;
+        height:55px;
+        font-size:24px;
+    }
+}
+@media (hover:none){
+    #modoOscuro:hover,
+    .logo:hover img{
+        transform:none;
+    }
+}
 </style>
+<!--Icono para la pestaña del navegador-->
+<link rel="shortcut icon" href="img/Perfil.ico" type="image/x-icon"/>
 </head>
 <body>
 <nav>
@@ -633,7 +714,7 @@ h1,h2,h3{
 </div>
 <div>
 	<h1>Todo para tu Acuario</h1>
-	<p> Peces tropicales, peces de agua fría, plantas acuáticas, acuarios, filtros, alimentos y accesorios de las mejores marcas.</p>
+	<p> Peces tropicales, de agua fría, plantas acuáticas, peceras, filtros, alimentos y accesorios de las mejores marcas.</p>
 	<a href="#catalogo" class="btn btn1">Ver Catálogo</a>
 </div>
 </header>
@@ -673,7 +754,7 @@ CATÁLOGO
 		<input
 		type="text"
 		id="buscar"
-		placeholder="🔍 Buscar peces...">
+		placeholder="🔍 Buscar en la tienda...">
 		<select id="filtro">
 			<option value="todos">Todas</option>
 			<option value="Peces Tropicales">Peces Tropicales</option>
@@ -701,7 +782,8 @@ CARRITO
 	<h2>Mi Compra</h2>
 	<div id="listaCarrito"></div>
 	<h3 id="total">Total $0</h3>
-	<button class="comprar">Finalizar Compra</button>
+	<!--<button class="comprar" onclick=function(){panelCarrito.classList.toggle("abierto");}>Finalizar Compra</button>-->
+	<button class="comprar" onclick="panelCarrito.classList.remove('abierto');">Finalizar Compra</button>
 </div>
 
 <!--====================================
@@ -766,7 +848,7 @@ TESTIMONIOS
 	</div>
 </section>
 <footer>
-	<p>Hecho con ❤️ para regalar emociones.</p>
+	<p>Hecho con ❤️ para regalar emociones a grandes y chicos.-</p>
 </footer>
 <script>
 const listaCarrito=document.getElementById("listaCarrito");
@@ -1192,15 +1274,55 @@ function agregar(id){
     actualizar();
 };
 
+
+
+
+//=======ESTO FUNCIONABA BIEN=======
+//function actualizar(){
+//    cantidadElemento.innerHTML = carrito.length;
+//    let html = "";
+//    let total = 0;
+//    carrito.forEach(item=>{
+//        const producto = productos.find(p => p.id === item.id);
+//        if(!producto) return;
+//        html += `<p>${producto.nombre}............$${producto.precio}</p>`;
+//        total += producto.precio * item.cantidad;
+//    });
+//    listaCarrito.innerHTML = html;
+//    totalElemento.innerHTML = "Total $" + total;
+//    localStorage.setItem(
+//        "carrito",
+//        JSON.stringify(carrito)
+//    );
+//};
+
+
+
 function actualizar(){
     cantidadElemento.innerHTML = carrito.length;
     let html = "";
     let total = 0;
-    carrito.forEach(item=>{
+    carrito.forEach(item => {
         const producto = productos.find(p => p.id === item.id);
         if(!producto) return;
-        html += `<p>${producto.nombre}............$${producto.precio}</p>`;
-        total += producto.precio * item.cantidad;
+        const subtotal = producto.precio * item.cantidad;
+        html += `
+            <div class="itemCarrito">
+                <div>
+                    <strong>${producto.nombre}</strong>
+                    <br>
+                    Cantidad: ${item.cantidad}
+                    <br>
+                    $${subtotal}
+                </div>
+                <button 
+                    class="eliminarCarrito"
+                    onclick="eliminarDelCarrito(${item.id})">
+                    ❌ Eliminar de mi carrito
+                </button>
+            </div>
+        `;
+        total += subtotal;
     });
     listaCarrito.innerHTML = html;
     totalElemento.innerHTML = "Total $" + total;
@@ -1209,6 +1331,14 @@ function actualizar(){
         JSON.stringify(carrito)
     );
 };
+function eliminarDelCarrito(id){
+    const posicion = carrito.findIndex(p => p.id === id);
+    if(posicion !== -1){
+        carrito.splice(posicion, 1);
+        actualizar();
+    }
+};
+
 
 const botonCarrito=document.getElementById("botonCarrito");
 const panelCarrito=document.getElementById("carrito");
@@ -1259,9 +1389,9 @@ function contar(id,final){
 
 const observer = new IntersectionObserver(entries => {
     if(entries[0].isIntersecting){
-        contar("c1",250);
-        contar("c2",1800);
-        contar("c3",135);
+        contar("c1",237);
+        contar("c2",1847);
+        contar("c3",139);
         observer.disconnect();
     }
 });
@@ -1311,6 +1441,7 @@ if(guardado){
 	datos.forEach(p=>carrito.push(p));
 	actualizar();
 };
+//localStorage.clear();
 </script>
 </body>
 </html>
