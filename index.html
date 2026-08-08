@@ -541,6 +541,7 @@ body.oscuro footer{
 .logo span{
     letter-spacing: 1px;
 	font-family: "Stencil", "Arial Black", sans-serif;
+	font-size: clamp(18px, 3vw, 32px);
 }
 .burbujas{
 	position:absolute;
@@ -597,23 +598,60 @@ h1,h2,h3{
 	font-family:Arial, sans-serif;
 	letter-spacing:.5px;
 }
+#menuMovil {
+    display: none;
+}
 /*======================*/
 @media(max-width:768px){
 	.hero h1{
 		font-size:3rem;
 	}
-	nav{
-		padding:15px;
-	}
-	nav ul{
-		display:none;
-	}
+	/*nav{*/
+	/*	padding:15px;*/
+	/*}*/
+	/*nav ul{*/
+	/*	display:none;*/
+	/*}*/
+	nav {
+        padding: 15px;
+    }
+    #menuMovil {
+		display: block !important;
+        position: relative;
+        z-index: 1000;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+		flex-shrink: 0;
+    }
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 10px 0;
+        margin: 0;
+        list-style: none;
+    }
+    nav ul.mostrar {
+        display: block;
+    }
+    nav ul li {
+        text-align: center;
+        padding: 10px;
+    }
     #modoOscuro{
         left:15px;
         bottom:90px;
         width:50px;
         height:50px;
         font-size:18px;
+		display: block !important;
+        position: relative;
+        z-index: 1000;
+		flex-shrink: 0;
     }
     #subir{
         right:15px;
@@ -684,7 +722,7 @@ h1,h2,h3{
 <link rel="shortcut icon" href="img/Perfil.ico" type="image/x-icon"/>
 </head>
 <body>
-<nav>
+<!--<nav>
 	<button id="modoOscuro">
 		<i class="fa-solid fa-moon"></i>
 	</button>
@@ -702,6 +740,28 @@ h1,h2,h3{
 		<li><a href="#">Nosotros</a></li>
 		<li><a href="#">Contacto</a></li>
 	</ul>
+</nav>-->
+<nav>
+    <button id="menuMovil">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <button id="modoOscuro">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+    <a href="#" id="subir">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+    <div class="logo">
+        <img src="img/Paraiso.jpg" alt="Pez Paraíso">
+        <span>La Mojarrita Cordobesa</span>
+    </div>
+    <ul id="menuPrincipal">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Catálogo</a></li>
+        <li><a href="#">Eventos</a></li>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+    </ul>
 </nav>
 <header class="hero">
 <div class="burbujas">
@@ -716,6 +776,7 @@ h1,h2,h3{
 <div>
 	<h1>Todo para tu Acuario</h1>
 	<p> Peces tropicales, de agua fría, plantas acuáticas, peceras, filtros, alimentos y accesorios de las mejores marcas.</p>
+	<br></br>
 	<a href="#catalogo" class="btn btn1">Ver Catálogo</a>
 </div>
 </header>
@@ -1442,6 +1503,11 @@ if(guardado){
 	datos.forEach(p=>carrito.push(p));
 	actualizar();
 };
+const menuMovil = document.getElementById("menuMovil");
+const menuPrincipal = document.getElementById("menuPrincipal");
+menuMovil.addEventListener("click", function() {
+    menuPrincipal.classList.toggle("mostrar");
+});
 //localStorage.clear();
 </script>
 </body>
