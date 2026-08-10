@@ -405,37 +405,35 @@ MODO OSCURO
 	z-index:3000;
 	box-shadow:0 8px 25px rgba(0,0,0,.25);
 }
-#modoOscuro:hover {
-    transform: scale(1.6);
-    box-shadow: 0 6px 16px rgba(0,0,0,.35);
+#subir {
+    position: fixed;
+    right: 100px;
+    bottom: 25px;
+    width: 60px;
+    height: 60px
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #444;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s, transform .2s, box-shadow .2s;
+    z-index: 3000;
 }
-#subir{
-	position:fixed;
-	right:100px;
-	bottom:25px;
-	width:60px;
-	height:60px;
-	display:flex;
-	justify-content:center;
-	align-items:center;
-	background:#444;
-	color:white;
-	border-radius:50%;
-	text-decoration:none;
-	font-size:24px;
-	opacity:0;
-	pointer-events:none;
-	transition:.4s;
-	z-index:3000;
+#subir.visible {
+    opacity: 1;
+    pointer-events: auto;
 }
-#subir.visible{
-	opacity:1;
-	pointer-events:auto;
-}
+
 #subir:hover {
-    transform: scale(1.6);
+    transform: scale(1.15);
     box-shadow: 0 6px 16px rgba(0,0,0,.35);
 }
+
 body.oscuro{
 	background:#161616;
 	color:#efefef;
@@ -659,14 +657,7 @@ h1,h2,h3{
 	.hero h1{
 		font-size:3rem;
 	}
-	nav {
-        padding: 15px;
-		position: relative;
-	
-		justify-content:flex-start;
-		gap:10px;
-    }
-    #menuMovil {
+	#menuMovil {
 		display: block !important;
         position: relative;
         z-index: 1000;
@@ -675,8 +666,13 @@ h1,h2,h3{
         border: none;
         cursor: pointer;
 		flex-shrink: 0;
-		
 		margin:0;
+    }
+	nav {
+        padding: 15px;
+		position: relative;
+		justify-content:flex-start;
+		gap:5px;
     }
     nav ul {
         display: none;
@@ -703,21 +699,23 @@ h1,h2,h3{
 		left:auto;
 		bottom:auto;
 	}
-    #subir{
-        right:15px;
-        bottom:90px;
+    #subir {
+        right: 15px;
+        bottom: 90px;
+        width: 60px;
+        height: 60px;
     }
+
     .logo{
         position:relative;
         display:flex;
         align-items:center;
-        gap:10px;
+        /*gap:10px;*/
 		margin-left:0;
     }
     .logo img{
         width:45px;
         height:45px;
-		
 		object-fit:contain;
     }
     .logo span{
@@ -765,20 +763,52 @@ h1,h2,h3{
         height:55px;
         font-size:24px;
     }
-	.contenedorMenuMovil{
-        position:relative;
-        display:block;
+	.contenedorMenuMovil {
+        position: relative;
     }
-	#menuPrincipal{
-		position:absolute;
-		top:100%;
-		left:0;
-	}
-}
-@media (hover:none){
-    #modoOscuro:hover,
-    .logo:hover img{
-        transform:none;
+	 /* Menú desplegable */
+    #menuPrincipal {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100vw;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 10px 15px;
+        background: rgba(220, 220, 220, 0.95);
+        list-style: none;
+        display: none;
+        z-index: 4000;
+    }
+
+    /* Cuando está abierto */
+    #menuPrincipal.mostrar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Elementos */
+    #menuPrincipal li {
+        width: 100%;
+    }
+
+    #menuPrincipal li a {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 15px;
+        color: #333;
+        text-decoration: none;
+    }
+
+    #menuPrincipal li a:hover {
+        background: rgba(255,255,255,.5);
+    }
+
+    /* En móvil no usamos hover para agrandar el botón */
+    #subir:hover {
+        transform: none;
     }
 }
 </style>
@@ -786,60 +816,32 @@ h1,h2,h3{
 <link rel="shortcut icon" href="img/Perfil.ico" type="image/x-icon"/>
 </head>
 <body>
-<!--<nav>
-    <button id="menuMovil">
-        <i class="fa-solid fa-bars"></i>
-    </button>
-    <button id="modoOscuro">
-        <i class="fa-solid fa-moon"></i>
-    </button>
-    <a href="#" id="subir">
-        <i class="fa-solid fa-arrow-up"></i>
-    </a>
-    <div class="logo">
-        <img src="img/Paraiso.jpg" alt="Pez Paraíso">
-        <span>La Mojarrita Cordobesa</span>
-    </div>
-    <ul id="menuPrincipal">
-        <li><a href="#">Inicio</a></li>
-        <li><a href="#">Catálogo</a></li>
-        <li><a href="#">Eventos</a></li>
-        <li><a href="#">Nosotros</a></li>
-        <li><a href="#">Contacto</a></li>
-    </ul>
-</nav>-->
 <nav>
-
     <div class="contenedorMenuMovil">
-
         <button id="menuMovil">
             <i class="fa-solid fa-bars"></i>
         </button>
-
         <ul id="menuPrincipal">
-            <li><a href="#">Inicio</a></li>
-            <li><a href="#">Catálogo</a></li>
-            <li><a href="#">Eventos</a></li>
-            <li><a href="#">Nosotros</a></li>
-            <li><a href="#">Contacto</a></li>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+			<li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#ofertas">Ofertas de la seamana</a></li>
+            <li><a href="#galeria">Galería de fotos</a></li>
+            <li><a href="#clientes">Nuestros clientes dicen...</a></li>
         </ul>
-
     </div>
-
     <button id="modoOscuro">
         <i class="fa-solid fa-moon"></i>
     </button>
-
     <a href="#" id="subir">
         <i class="fa-solid fa-arrow-up"></i>
     </a>
-
     <div class="logo">
         <img src="img/Paraiso.jpg" alt="Pez Paraíso">
         <span>La Mojarrita Cordobesa</span>
     </div>
-
 </nav>
+<section id="inicio">
 <header class="hero">
 <div class="burbujas">
     <span></span>
@@ -859,7 +861,8 @@ h1,h2,h3{
 	<a href="#catalogo" class="btn btn1">Ver Catálogo</a>
 </div>
 </header>
-<section>
+</section>
+<section id="categorias">
 	<h2 class="titulo">Nuestras Categorías</h2>
 	<div class="categorias">
 		<div class="categoria">
@@ -930,7 +933,7 @@ CARRITO
 <!--====================================
 PROMOCIONES
 =====================================-->
-<section id="promo">
+<section id="ofertas">
 	<div class="promo">
 		<h2>Oferta de la Semana</h2>
 		<p>20% de descuento en todos los peces tropicales.</p>
@@ -942,7 +945,7 @@ PROMOCIONES
 <!--====================================
 GALERÍA
 =====================================-->
-<section>
+<section id="galeria">
 	<h2 class="titulo">Nuestra Galería</h2>
 	<div class="galeria">
 		<img src="img/Pecera1.jpg">
@@ -957,7 +960,7 @@ GALERÍA
 <!--====================================
 ESTADÍSTICAS
 =====================================-->
-<section>
+<section id="clientes">
 	<div class="estadisticas">
 		<div><h2 id="c1">0</h2>
 			<p>Clientes felices</p>
@@ -1553,12 +1556,14 @@ modoOscuro.onclick=function(){
 /*==========================
 VOLVER ARRIBA
 ==========================*/
-window.onscroll=function(){
-	if(scrollY>500)
-		subir.classList.add("visible");
-	else
-		subir.classList.remove("visible");
-};
+const subir = document.getElementById("subir");
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 500) {
+        subir.classList.add("visible");
+    } else {
+        subir.classList.remove("visible");
+    }
+});
 
 function favorito(nombre,boton){
 	if(favoritos.includes(nombre)){
@@ -1584,8 +1589,15 @@ if(guardado){
 };
 const menuMovil = document.getElementById("menuMovil");
 const menuPrincipal = document.getElementById("menuPrincipal");
-menuMovil.addEventListener("click", function() {
+menuMovil.addEventListener("click", function () {
     menuPrincipal.classList.toggle("mostrar");
+});
+// Cerrar el menú al seleccionar una opción
+const opcionesMenu = menuPrincipal.querySelectorAll("a");
+opcionesMenu.forEach(function (opcion) {
+    opcion.addEventListener("click", function () {
+        menuPrincipal.classList.remove("mostrar");
+    });
 });
 //localStorage.clear();
 </script>
