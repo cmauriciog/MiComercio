@@ -340,7 +340,11 @@ footer{
 }
 #lightbox{
 	position:fixed;
-	inset:0;
+	/*inset:0;*/
+	top: 10%;
+	right: 10%;
+	bottom: 10%;
+	left: 10%;
 	background:rgba(0,0,0,.9);
 	display:none;
 	justify-content:center;
@@ -865,6 +869,8 @@ nav ul li {
         list-style: none;
         display: none;
         z-index: 4000;
+		max-height: calc(100vh - 80px);
+		overflow-y: auto;
     }
     /* Cuando está abierto */
     #menuPrincipal.mostrar {
