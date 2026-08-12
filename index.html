@@ -53,7 +53,7 @@ nav{
 nav ul{
 	display:flex;
 	list-style:none;
-	gap:35px;
+	/*gap:35px;*/
 }
 nav a{
 	text-decoration:none;
@@ -193,11 +193,11 @@ footer{
 	box-shadow:0 5px 15px rgba(0,0,0,.1);
 	min-width:250px;
 }
-.productos{
-	display:grid;
-	grid-template-columns:
-	repeat(auto-fit,minmax(260px,1fr));
-	gap:30px;
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 300px));
+    gap: 30px;
+    justify-content: center;
 }
 .producto{
 	background:rgba(255,255,255,.92);
@@ -392,8 +392,8 @@ MODO OSCURO
 ==========================*/
 #modoOscuro{
 	position:fixed;
-	right:120px;
-	top:25px;
+	right:5%;
+	top:10%;
 	width:60px;
 	height:60px;
 	border:none;
@@ -414,7 +414,7 @@ MODO OSCURO
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #444;
+    background: #0077b6;
     color: white;
     border-radius: 50%;
     text-decoration: none;
@@ -685,12 +685,96 @@ nav ul {
 	padding: 10px 0;
 	margin: 0;
 	list-style: none;
+	background: #0077b6;
 }
 nav ul.mostrar {
 	display: block;
 }
 nav ul li {
 	padding: 10px;
+}
+.contenedorMapa {
+    width: 80vw;
+    height: auto;
+    margin: 0 auto 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedorMapa img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.infoContacto {
+    position: relative;
+    width: 92%;
+    max-width: 900px;
+    margin: 10px auto 30px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #caf0f8,
+        #90e0ef,
+        #ade8f4,
+        #caf0f8
+    );
+    background-size: 400% 400%;
+    animation: fondoContacto 8s ease infinite;
+    box-shadow: 0 15px 35px rgba(0,0,0,.20);
+}
+@keyframes fondoContacto {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+.contenidoContacto {
+	position: relative;
+	z-index: 2;
+}
+.infoContacto h2 {
+	margin: 0;
+	font-size: 32px;
+	color: #023e8a;
+}
+.ubicacion {
+	margin: 5px 0 20px;
+	font-size: 20px;
+	font-weight: bold;
+	color: #0077b6;
+}
+.horario,
+.mail {
+	margin: 12px 0;
+	font-size: 18px;
+	color: #023047;
+}
+.mail a {
+	color: #0077b6;
+	font-weight: bold;
+	text-decoration: none;
+}
+.mail a:hover {
+	text-decoration: underline;
+}
+/* Brillo animado */
+.brillo {
+	position: absolute;
+	top: -80%;
+	left: -30%;
+	width: 50%;
+	height: 250%;
+	transform: rotate(25deg);
+	background: rgba(255,255,255,.25);
+	animation: pasarBrillo 5s linear infinite;
+}
+@keyframes pasarBrillo {
+	0% { left: -50%; }
+	100% { left: 150%; }
 }
 /*======================*/
 @media(max-width:768px){
@@ -782,19 +866,16 @@ nav ul li {
         display: none;
         z-index: 4000;
     }
-
     /* Cuando está abierto */
     #menuPrincipal.mostrar {
         display: flex;
         flex-direction: column;
         align-items: stretch;
     }
-
     /* Elementos */
     #menuPrincipal li {
         width: 100%;
     }
-
     #menuPrincipal li a {
         display: block;
         width: 100%;
@@ -803,27 +884,39 @@ nav ul li {
         color: #333;
         text-decoration: none;
     }
-
     #menuPrincipal li a:hover {
         background: rgba(255,255,255,.5);
     }
-
     /* En móvil no usamos hover para agrandar el botón */
     #subir:hover {
         transform: none;
     }
+	.contenedorMapa {
+        width: 94vw;
+        margin-bottom: 5px;
+    }
+    .infoContacto {
+        width: 94%;
+        padding: 25px 15px;
+        margin-top: 5px;
+    }
+}
+nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 80px !important;
+    z-index: 999999 !important;
 }
 </style>
 <!--Icono para la pestaña del navegador-->
 <link rel="shortcut icon" href="img/Perfil.ico" type="image/x-icon"/>
 </head>
 <body>
-<a href="#" id="subir">
+<a href="#inicio" id="subir">
 	<i class="fa-solid fa-arrow-up"></i>
 </a>
-	<button id="modoOscuro">
-	<i class="fa-solid fa-moon"></i>
-</button>
 <nav>
     <div class="contenedorMenuMovil">
         <button id="menuMovil">
@@ -836,13 +929,21 @@ nav ul li {
             <li><a href="#ofertas">Ofertas de la seamana</a></li>
             <li><a href="#galeria">Galería de fotos</a></li>
             <li><a href="#clientes">Nuestros clientes dicen...</a></li>
+			<li><a href="#contacto">Cómo contactarnos</a></li>
         </ul>
     </div>
     <div class="logo">
         <img src="img/Paraiso.jpg" alt="Pez Paraíso">
         <span>La Mojarrita Cordobesa</span>
     </div>
+	<button id="modoOscuro">
+		<i class="fa-solid fa-moon"></i>
+	</button>
 </nav>
+
+<!--====================================
+INICIO
+=====================================-->
 <section id="inicio">
 <header class="hero">
 <div class="burbujas">
@@ -864,6 +965,10 @@ nav ul li {
 </div>
 </header>
 </section>
+
+<!--====================================
+CATEGORIAS
+=====================================-->
 <section id="categorias">
 	<h2 class="titulo">Nuestras Categorías</h2>
 	<div class="categorias">
@@ -897,10 +1002,7 @@ CATÁLOGO
 <section id="catalogo">
 	<h2 class="titulo">Productos Destacados</h2>
 	<div class="barra-superior">
-		<input
-		type="text"
-		id="buscar"
-		placeholder="🔍 Buscar en la tienda...">
+		<input type="text" id="buscar" placeholder="🔍 Buscar en la tienda...">
 		<select id="filtro">
 			<option value="todos">Todas</option>
 			<option value="Peces Tropicales">Peces Tropicales</option>
@@ -990,6 +1092,21 @@ TESTIMONIOS
 		</div>
 		<div class="testimonio">⭐⭐⭐⭐⭐<p>"Volveré a comprar sin dudas."</p>
 			<strong>Lucía</strong>
+		</div>
+	</div>
+</section>
+
+<!--====================================
+CONTACTANOS
+=====================================-->
+<section id="contacto">
+	<div class="contenedorMapa"> <img src="img/MiComercio.jpg" alt="Ubicacion"></div>
+	<div class="infoContacto">
+		<div class="brillo"></div>
+		<div class="contenidoContacto">
+			<h2>📍 Plaza Roca</h2><p class="ubicacion">Río Cuarto, Córdoba</p>
+			<div class="horario"> 🕐 <strong>Lunes a Viernes</strong><br> <span>8:00 a 16:00</span></div>
+			<div class="mail"> ✉️ <strong>Mail:</strong> <a href="mailto:tuemail@ejemplo.com"> tuemail@ejemplo.com </a> </div>
 		</div>
 	</div>
 </section>
@@ -1393,7 +1510,7 @@ function crearTarjeta(p) {
 					? `Stock disponible: ${p.stock}`
 					: p.stock > 0
 						? `<span class="pocoStock">¡Sólo queda${p.stock === 1 ? '' : 'n'} ${p.stock}!</span>`
-						: `<span class="pocoStock">Pronto tendremos más</span>`
+						: `<span class="pocoStock">Sin stock, pero pronto tendremos más...!!!</span>`
 				}
 			</p>
 			<div class="acciones">
